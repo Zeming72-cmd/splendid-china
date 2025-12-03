@@ -1,0 +1,34 @@
+{
+  "name": "splendid-china",
+  "version": "2.0.0",
+  "description": "Interactive Educational Map Puzzle of China",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "author": "Trae AI",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.trae.splendidchina",
+    "productName": "锦绣中华",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "files": [
+      "**/*",
+      "!dist",
+      "!tools",
+      "!**/*.py",
+      "!**/*.ps1"
+    ]
+  }
+}

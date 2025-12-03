@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>锦绣中华 v2.0</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Layers: Static (Map) at bottom, Dynamic (Pieces) at top -->
+        <canvas id="static-canvas"></canvas>
+        <canvas id="dynamic-canvas"></canvas>
+        
+        <div id="ui-layer">
+            <div class="header">
+                <div class="title-box">
+                    <h1>锦绣中华</h1>
+                    <span>Splendid China Interactive Map</span>
+                </div>
+                
+                <div class="controls-area">
+                    <div class="stat-group">
+                        <div class="stat-item">
+                            <span class="stat-label">得分</span>
+                            <span id="score-val" class="stat-value highlight">0</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-label">时间</span>
+                            <span id="time-val" class="stat-value">--:--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mode-switch">
+                        <button id="mode-practice" class="mode-btn active">自由练习</button>
+                        <button id="mode-challenge" class="mode-btn">限时挑战</button>
+                    </div>
+                    
+                    <button id="btn-sound" class="icon-btn" title="开关音效">
+                        <svg id="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                        <svg id="icon-sound-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="23" y1="9" x2="17" y2="15"></line>
+                            <line x1="17" y1="9" x2="23" y2="15"></line>
+                        </svg>
+                    </button>
+                    <button id="btn-reset" class="icon-btn" title="重置视角">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="bottom-hint">
+                拖拽省份拼图至地图正确位置 · 支持滚轮缩放 · 拖动平移
+            </div>
+        </div>
+        
+        <div id="game-modal" class="modal-overlay">
+            <div class="modal">
+                <h2 id="modal-title">游戏结束</h2>
+                <p id="modal-desc">最终得分: 1000</p>
+                <button id="modal-btn" class="primary-btn">重新开始</button>
+            </div>
+        </div>
+        
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <!-- Data Loader -->
+    <script src="js/data.js"></script>
+    <!-- Game Logic -->
+    <script src="js/game.js"></script>
+</body>
+</html>
